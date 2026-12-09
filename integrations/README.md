@@ -1,11 +1,4 @@
-# Downstream integrations
+# RT-Thread package integration
 
-This directory contains the thin, target-specific layer consumed by downstream
-RT-Thread repositories. Runtime porting changes remain in `patches/`; do not
-copy them into these directories.
-
-- `kernel/` is copied or referenced by the RT-Thread package index.
-- `smart/` is consumed by the RT-Smart userapps package.
-
-Both downstreams must pin the same repository tag and source checksum, while
-selecting their own patch series and integration directory.
+`kernel/` contains the Kconfig, SCons and runtime entry files used by the
+RT-Thread Qt package. Changes to the Qt sources are maintained in `patches/`.

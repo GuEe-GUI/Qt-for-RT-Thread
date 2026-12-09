@@ -25,13 +25,6 @@ Kernel QML/Qt Quick therefore requires `RT_USING_MEMHEAP_AS_HEAP`; RT-Thread's
 SLAB heap rejects allocations larger than 16 KiB and is not a suitable Qt Quick
 application heap.
 
-## RT-Smart target
-
-The RT-Smart target produces user-space libraries and ELF applications. It
-uses libc, POSIX filesystem APIs, pthreads, and user-space memory mappings.
-Software Qt Quick is enabled only after the QML interpreter and framebuffer
-smoke tests pass.
-
 ## Build boundary
 
 Host tools such as qmake, moc, rcc, and QML generators run on the development
@@ -39,14 +32,7 @@ host. Target libraries and plugins are cross-compiled. The resulting SDK must
 record the Qt version, port revision, toolchain tuple, configuration flags,
 and compatible RT-Thread revision.
 
-## Downstream repositories
+## RT-Thread package
 
-This repository is the versioned source of truth for patches, mkspecs, build
-scripts and target integration files. The RT-Thread package index and the
-RT-Smart userapps repository should reference a released tag and checksum;
-they should not carry private copies of the Qt patches.
-
-The two downstreams select different layers from the same release:
-
-- kernel: `common` plus `kernel` patches and `integrations/kernel`;
-- RT-Smart: `common` plus `smart` patches and `integrations/smart`.
+The RT-Thread Qt package vendors the port tree so that a single package
+download supplies the patches, build scripts and kernel integration.
